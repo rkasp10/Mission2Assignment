@@ -7,15 +7,15 @@
             Console.WriteLine("Welcome to the dice throwing simulator!");
             Console.WriteLine();
 
-            // Get the number of rolls from the user
+            // Get number of rolls from user
             Console.Write("How many dice rolls would you like to simulate? ");
             int numberOfRolls = Convert.ToInt32(Console.ReadLine());
 
-            // Create the DiceSimulator and simulate the rolls
+            // Create DiceSimulator and simulate rolls
             DiceSimulator simulator = new DiceSimulator();
             int[] rollResults = simulator.SimulateRolls(numberOfRolls);
 
-            // Display the results as a histogram
+            // Display results as a histogram
             DisplayHistogram(rollResults, numberOfRolls);
 
             Console.WriteLine();
@@ -33,11 +33,11 @@
             // Display histogram for sums 2 through 12
             for (int sum = 2; sum <= 12; sum++)
             {
-                // Calculate the percentage and round to nearest integer
+                // Calculate percentage and round to nearest integer
                 double percentage = (double)rollResults[sum] / totalRolls * 100;
                 int asteriskCount = (int)Math.Round(percentage);
 
-                // Print the sum and the asterisks
+                // Print sum and asterisks
                 Console.Write(sum + ": ");
                 for (int i = 0; i < asteriskCount; i++)
                 {
